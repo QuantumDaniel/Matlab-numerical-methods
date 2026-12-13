@@ -1,8 +1,23 @@
 clc;clear;
-A = [1 1 1 1;2 -1 1 1;1 2 -1 1;1 1 2 -1]; %coefficient of unknown
-b = [10;7;6;4]; %constants
-[m,n] = size(b);
+A = input('Enter coefficient matrix A: '); %coefficient of unknown
+b = input('Enter the constant vector b: '); %constants
+[m,n] = size(A);
+[p,q] = size(b);
 
+for i = A(1):A(end)
+    result = isnumeric(A);
+    if result ~=1
+        disp('All or one of the input is not a number')
+    end
+
+end
+
+
+if m ~= p || m~=n
+    disp("Matrix is not square or inconsistent constants");
+elseif q>1
+    disp("Constants must be a column vector");
+else
 Aug = [A b];
 K = rank(A);
 S = rank(Aug);
@@ -13,11 +28,15 @@ elseif K ~=S
         disp("No solution");
 
 elseif D ~=0
+    x = zeros(n,1);
 for i = 1:m
-Aug(i) = A;
-Aug{i}(:,i) = b;
+Aug_i = A;
+Aug_i(:,i) = b;
+x(i) = det(Aug_i)/D;
 
 end
+
+%{
 Augx = A;
 Augy = A;
 Augz = A;
@@ -30,6 +49,10 @@ z = det(Augz)/D;
 disp(x);
 disp(y);
 disp(z);
+%}
+end
+disp(x);
+
 end
 
 

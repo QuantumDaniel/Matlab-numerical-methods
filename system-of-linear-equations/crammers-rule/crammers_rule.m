@@ -1,6 +1,6 @@
 clc;clear;
-A = [1 1 1 1 2;2 -1 1 1 4;1 2 -1 1 6;1 1 2 -1 2;2 1 2 1 2]; %coefficient of unknown
-b = [10;7;6;4;8;]; %constants
+A = input('Enter coefficient matrix A: '); %coefficient of unknown
+b = input('Enter the constant vector b: '); %constants
 [m,n] = size(A);
 [p,q] = size(b);
 
