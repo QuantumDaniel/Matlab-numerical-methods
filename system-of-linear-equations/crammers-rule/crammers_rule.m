@@ -1,6 +1,6 @@
 clc;clear;
-A = [1 1 1 1;2 -1 1 1;1 2 -1 1;1 1 2 -1]; %coefficient of unknown
-b = [10;7;6;4]; %constants
+A = [1 1 1 1 2;2 -1 1 1 4;1 2 -1 1 6;1 1 2 -1 2;2 12 2 1 2]; %coefficient of unknown
+b = [10;7;6;4;8]; %constants
 [m,n] = size(b);
 
 Aug = [A b];
@@ -13,7 +13,15 @@ elseif K ~=S
         disp("No solution");
 
 elseif D ~=0
+    x = zeros(n,1);
+for i = 1:m
+Aug_i = A;
+Aug_i(:,i) = b;
+x(i) = det(Aug_i)/D;
 
+end
+
+%{
 Augx = A;
 Augy = A;
 Augz = A;
@@ -26,7 +34,9 @@ z = det(Augz)/D;
 disp(x);
 disp(y);
 disp(z);
+%}
 end
+disp(x);
 
 
 
