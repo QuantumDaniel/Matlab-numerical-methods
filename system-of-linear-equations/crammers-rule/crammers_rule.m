@@ -2,7 +2,11 @@ clc;clear;
 A = [1 1 1 1 2;2 -1 1 1 4;1 2 -1 1 6;1 1 2 -1 2;2 12 2 1 2]; %coefficient of unknown
 b = [10;7;6;4;8]; %constants
 [m,n] = size(b);
+[p,q] = size(b);
 
+if m ~= p
+    disp("Matrix is not square");
+else
 Aug = [A b];
 K = rank(A);
 S = rank(Aug);
@@ -35,6 +39,7 @@ disp(x);
 disp(y);
 disp(z);
 %}
+end
 end
 disp(x);
 
