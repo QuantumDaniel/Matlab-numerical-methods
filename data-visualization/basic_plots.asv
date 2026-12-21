@@ -1,0 +1,12 @@
+%visualizing data with different plots
+load('basic_plots.m');
+gasprices = [Year Australia Canada Aus_Can];
+
+disp(Year)
+disp(gasprices)
+Aus_Can = Australia - Canada;
+whos
+%% 
+disp(Year)
+
+
